@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Customer Intelligence Platform</h1>
+        <p>AI-Powered Customer Retention System</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/predict">Customer Prediction</a>
+        <a href="/analysis">Customer Analysis</a>
+        <a href="/performance">Model Performance</a>
+    </nav>
+
+    <main>
+
+        <h2>Customer Behaviour Analysis</h2>
+
+        <p class="page-description">
+            Explore customer churn patterns across different regions
+            and customer segments.
+        </p>
+
+        <div class="analysis-container">
+
+            <section class="analysis-card">
+
+                <h3>Churn Rate by Region</h3>
+
+                <table>
+                    <tr>
+                        <th>Region</th>
+                        <th>Churn Rate</th>
+                    </tr>
+
+                    {% for region, rate in region_data.items() %}
+                    <tr>
+                        <td>{{ region }}</td>
+                        <td>{{ rate }}%</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            </section>
+
+
+            <section class="analysis-card">
+
+                <h3>Churn Rate by Customer Segment</h3>
+
+                <table>
+                    <tr>
+                        <th>Customer Segment</th>
+                        <th>Churn Rate</th>
+                    </tr>
+
+                    {% for segment, rate in segment_data.items() %}
+                    <tr>
+                        <td>{{ segment }}</td>
+                        <td>{{ rate }}%</td>
+                    </tr>
+                    {% endfor %}
+
+                </table>
+
+            </section>
+
+        </div>
+
+        <section class="info">
+            <h3>About Customer Analysis</h3>
+
+            <p>
+                This section compares customer churn rates across
+                geographical regions and customer segments.
+                These insights can help businesses identify areas
+                where customer retention efforts may be required.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

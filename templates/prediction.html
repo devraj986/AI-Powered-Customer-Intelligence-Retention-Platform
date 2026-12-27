@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Churn Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Customer Intelligence Platform</h1>
+        <p>AI-Powered Customer Retention System</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/predict">Customer Prediction</a>
+        <a href="/analysis">Customer Analysis</a>
+        <a href="/performance">Model Performance</a>
+    </nav>
+
+    <main>
+
+        <h2>Customer Churn Prediction</h2>
+
+        <p class="page-description">
+            Enter customer information to estimate the possibility of customer churn.
+        </p>
+
+        <form method="POST" class="prediction-form">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Age Group</label>
+                    <select name="Age_Group" required>
+                        <option value="18-24">18-24</option>
+                        <option value="25-34">25-34</option>
+                        <option value="35-44">35-44</option>
+                        <option value="45-54">45-54</option>
+                        <option value="55+">55+</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Region</label>
+                    <select name="Region" required>
+                        <option value="North">North</option>
+                        <option value="South">South</option>
+                        <option value="East">East</option>
+                        <option value="West">West</option>
+                        <option value="Central">Central</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Customer Segment</label>
+                    <select name="Customer_Segment" required>
+                        <option value="Value">Value</option>
+                        <option value="Growth">Growth</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Tenure (Months)</label>
+                    <input type="number" name="Tenure_Months" min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Monthly Spend (INR)</label>
+                    <input type="number" name="Monthly_Spend_INR" min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Transactions in Last 90 Days</label>
+                    <input type="number" name="Transactions_90D" min="0" required>
+                </div>
+
+                <div>
+                    <label>Support Tickets in Last 90 Days</label>
+                    <input type="number" name="Support_Tickets_90D" min="0" required>
+                </div>
+
+                <div>
+                    <label>Average Response Hours</label>
+                    <input type="number" name="Avg_Response_Hours" min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>Satisfaction Score</label>
+                    <input type="number" name="Satisfaction_Score" min="1" max="5" required>
+                </div>
+
+                <div>
+                    <label>App Logins in Last 30 Days</label>
+                    <input type="number" name="App_Logins_30D" min="0" required>
+                </div>
+
+                <div>
+                    <label>Days Since Last Purchase</label>
+                    <input type="number" name="Days_Since_Last_Purchase" min="0" required>
+                </div>
+
+                <div>
+                    <label>Discount Usage (%)</label>
+                    <input type="number" name="Discount_Usage_Pct" min="0" max="100" required>
+                </div>
+
+                <div>
+                    <label>Payment Failures in Last 90 Days</label>
+                    <input type="number" name="Payment_Failures_90D" min="0" required>
+                </div>
+
+            </div>
+
+            <button type="submit">Predict Customer Churn</button>
+
+        </form>
+
+        {% if prediction is not none %}
+
+        <div class="result-card">
+
+            <h2>Prediction Result</h2>
+
+            <h3>{{ prediction }}</h3>
+
+            <p>
+                Estimated churn probability: {{ probability }}%
+            </p>
+
+            <p class="result-note">
+                This prediction is intended to support customer retention
+                decisions and should not be treated as a guaranteed outcome.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </main>
+
+</body>
+</html>

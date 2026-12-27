@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Model Performance</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <h1>AI-Powered Customer Intelligence and Retention Platform</h1>
+        <p>Model Performance Evaluation</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/predict">Churn Prediction</a>
+        <a href="/analysis">Customer Analysis</a>
+        <a href="/performance">Model Performance</a>
+        <a href="/customer-insights">Customer Insights</a>
+    </nav>
+
+    <main style="display: block; max-width: 1400px; margin: auto;">
+
+        <h2>Model Evaluation Results</h2>
+
+        <section style="display: block; width: 100%;">
+
+            <div class="analysis-card"
+                 style="width: 100%; box-sizing: border-box; margin-bottom: 20px;">
+
+                <h3>Selected Model: Support Vector Machine (SVM)</h3>
+
+                <table style="width: 100%;">
+                    <tr>
+                        <th>Evaluation Metric</th>
+                        <th>Score</th>
+                    </tr>
+                    <tr>
+                        <td>Accuracy</td>
+                        <td>56.14%</td>
+                    </tr>
+                    <tr>
+                        <td>Precision</td>
+                        <td>32.02%</td>
+                    </tr>
+                    <tr>
+                        <td>Recall</td>
+                        <td>44.19%</td>
+                    </tr>
+                    <tr>
+                        <td>F1-Score</td>
+                        <td>37.13%</td>
+                    </tr>
+                    <tr>
+                        <td>ROC-AUC</td>
+                        <td>54.27%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px;">
+
+                <div class="analysis-card" style="margin: 0; min-width: 0;">
+                    <h3>Confusion Matrix</h3>
+                    <img src="{{ url_for('static', filename='svm_confusion_matrix.png') }}"
+                         alt="SVM Confusion Matrix"
+                         style="width: 100%; height: auto;">
+                </div>
+
+                <div class="analysis-card" style="margin: 0; min-width: 0;">
+                    <h3>ROC Curve</h3>
+                    <img src="{{ url_for('static', filename='svm_roc_curve.png') }}"
+                         alt="SVM ROC Curve"
+                         style="width: 100%; height: auto;">
+                </div>
+
+            </div>
+
+            <div class="analysis-card"
+                 style="width: 100%; box-sizing: border-box; margin-top: 20px;">
+
+                <p>
+                    The SVM model was selected because it achieved the highest
+                    F1-score among the evaluated models. Its performance is
+                    limited, so predictions should be treated as decision-support
+                    information rather than guaranteed outcomes.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

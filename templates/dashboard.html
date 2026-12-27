@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Intelligence Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Customer Intelligence Platform</h1>
+        <p>AI-Powered Customer Retention System</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/predict">Customer Prediction</a>
+        <a href="/analysis">Customer Analysis</a>
+        <a href="/performance">Model Performance</a>
+        <a href="/customer-insights">Customer Insights</a>
+    </nav>
+
+    <main>
+
+        <h2>Customer Overview</h2>
+
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Customers</h3>
+                <p>{{ total_customers }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Churned Customers</h3>
+                <p>{{ churned_customers }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Retained Customers</h3>
+                <p>{{ retained_customers }}</p>
+            </div>
+
+            <div class="card">
+                <h3>Churn Rate</h3>
+                <p>{{ churn_rate }}%</p>
+            </div>
+
+        </div>
+
+        <section class="info">
+            <h2>About the Platform</h2>
+            <p>
+                This platform analyses customer behaviour and uses
+                machine learning to identify potential customer churn.
+                It provides customer insights and prediction support
+                to help businesses plan retention strategies.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+</html>

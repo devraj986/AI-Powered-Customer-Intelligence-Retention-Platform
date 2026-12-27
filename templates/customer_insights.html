@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Insights</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>AI-Powered Customer Intelligence and Retention Platform</h1>
+        <p>Individual Customer Insights</p>
+    </header>
+
+    <nav>
+        <a href="/">Dashboard</a>
+        <a href="/predict">Churn Prediction</a>
+        <a href="/analysis">Customer Analysis</a>
+        <a href="/performance">Model Performance</a>
+        <a href="/customer-insights">Customer Insights</a>
+    </nav>
+
+    <main>
+        <section class="analysis-container">
+
+            <h2>Search Customer</h2>
+
+            <div class="analysis-card">
+
+                <form method="POST">
+
+                    <label>Enter Customer ID</label>
+
+                    <input
+                        type="text"
+                        name="Customer_ID"
+                        placeholder="Enter Customer ID"
+                        required
+                    >
+
+                    <button type="submit">Search Customer</button>
+
+                </form>
+
+
+            </div>
+
+            {% if customer is not none %}
+
+                <div class="analysis-card">
+
+                    <h3>Customer Profile</h3>
+
+                    <table>
+                        <tr>
+                            <th>Customer ID</th>
+                            <td>{{ customer["Customer_ID"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Age Group</th>
+                            <td>{{ customer["Age_Group"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Region</th>
+                            <td>{{ customer["Region"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Customer Segment</th>
+                            <td>{{ customer["Customer_Segment"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Tenure (Months)</th>
+                            <td>{{ customer["Tenure_Months"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Monthly Spend</th>
+                            <td>₹{{ customer["Monthly_Spend_INR"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Satisfaction Score</th>
+                            <td>{{ customer["Satisfaction_Score"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>App Logins (30 Days)</th>
+                            <td>{{ customer["App_Logins_30D"] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Support Tickets</th>
+                            <td>{{ customer["Support_Tickets_90D"] }}</td>
+                        </tr>
+                    </table>
+
+                </div>
+
+                <div class="analysis-card">
+
+                    <h3>Churn Risk Prediction</h3>
+
+                    <h2>{{ prediction }}</h2>
+
+                    <p>
+                        Predicted churn probability: {{ probability }}%
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+    </main>
+
+</body>
+</html>
